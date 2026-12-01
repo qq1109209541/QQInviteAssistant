@@ -29,9 +29,9 @@ class MainActivity : Activity() {
     private var queue: List<Pair<String, String>> = emptyList()
     private var queueIndex = 0
 
-    private val blue = Color.rgb(18, 184, 232)
-    private val dark = Color.rgb(31, 43, 54)
-    private val gray = Color.rgb(238, 238, 238)
+    private val blue = Color.rgb(18f, 184f, 232f)
+    private val dark = Color.rgb(31f, 43f, 54f)
+    private val gray = Color.rgb(238f, 238f, 238f)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,22 +39,22 @@ class MainActivity : Activity() {
     }
 
     private fun render() {
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(250,250,250)) }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(250f,250f,250f)) }
         val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(18, 18, 18, 16); setBackgroundColor(blue) }
-        header.addView(label("QQ 群邀请助手", 21, Color.WHITE, true))
-        header.addView(label("好友选择 · 群聊管理 · 人工确认", 12, Color.WHITE))
+        header.addView(label("QQ 群邀请助手", 21f, Color.WHITE, true))
+        header.addView(label("好友选择 · 群聊管理 · 人工确认", 12f, Color.WHITE))
         root.addView(header)
 
         val scroll = ScrollView(this)
         val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(14, 12, 14, 12) }
-        status = label("辅助服务：未检查", 14, Color.rgb(50,140,75)); content.addView(status)
+        status = label("辅助服务：未检查", 14f, Color.rgb(50f,140f,75f)); content.addView(status)
         val access = button("开启无障碍辅助权限") { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         content.addView(access)
-        content.addView(label("说明：辅助服务只检测是否进入QQ，不读取页面内容、不自动点击。每次邀请都由你在QQ内手动完成。", 12, Color.DKGRAY).apply { setPadding(2,8,2,12) })
+        content.addView(label("说明：辅助服务只检测是否进入QQ，不读取页面内容、不自动点击。每次邀请都由你在QQ内手动完成。", 12f, Color.DKGRAY).apply { setPadding(2,8,2,12) })
 
         content.addView(sectionTitle("1 · 好友（手动维护名单）"))
         content.addView(button("＋ 添加好友备注") { addNameDialog("添加好友", friends, ::rebuildFriends) })
-        count = label("已选 0 位好友", 13, blue); content.addView(count)
+        count = label("已选 0 位好友", 13f, blue); content.addView(count)
         friendList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         content.addView(friendList)
 
@@ -64,13 +64,13 @@ class MainActivity : Activity() {
         content.addView(groupList)
 
         content.addView(sectionTitle("3 · 邀请辅助"))
-        content.addView(label("每次只处理一组‘好友—群聊’。打开QQ后，请自行找到对应群聊并在QQ界面确认邀请。", 13, Color.DKGRAY))
+        content.addView(label("每次只处理一组‘好友—群聊’。打开QQ后，请自行找到对应群聊并在QQ界面确认邀请。", 13f, Color.DKGRAY))
         nextButton = button("生成邀请任务") { prepareQueue() }
         content.addView(nextButton)
         content.addView(button("打开 QQ") { openQq() })
         content.addView(button("我已在 QQ 完成本次邀请") { markCurrentDone() })
         content.addView(button("停止 / 清空当前任务") { queue = emptyList(); queueIndex = 0; status.text = "任务已停止"; nextButton.text = "生成邀请任务" })
-        content.addView(label("安全提示：请只邀请愿意加入的好友，并遵守QQ平台规则。", 12, Color.GRAY).apply { setPadding(0,12,0,12) })
+        content.addView(label("安全提示：请只邀请愿意加入的好友，并遵守QQ平台规则。", 12f, Color.GRAY).apply { setPadding(0,12,0,12) })
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
