@@ -1,0 +1,3 @@
+<resources>
+    <string name="accessibility_desc">仅检测是否切换到QQ，不读取好友、群聊或聊天内容，也不自动点击。</string>
+</resources>
